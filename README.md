@@ -62,14 +62,28 @@ Vercel deploys future pushes to `main` automatically.
 
 DNS changes can take time to propagate. If Hostinger's DNS page does not control the domain's active nameservers, edit records at the provider those nameservers point to.
 
+## Help search engines find the site
+
+The site includes a canonical URL, structured data, `robots.txt`, and an XML sitemap. After `https://owlytical.in/` is live:
+
+1. If using the URL-prefix property `https://www.owlytical.in/`, the provided verification file is in `public/`. After deploying, check that `https://www.owlytical.in/google9bcadd519a425d45.html` displays its verification text, then click **Verify** in Search Console. Keep the file deployed.
+2. Alternatively, add `owlytical.in` as a **Domain property** in [Google Search Console](https://search.google.com/search-console/) and verify it with Google's TXT record in Hostinger DNS. Keep existing mail records.
+3. In Search Console, submit `https://owlytical.in/sitemap.xml` under **Sitemaps**.
+4. Use **URL Inspection** for `https://owlytical.in/` and select **Request indexing**.
+
+Indexing and ranking take time and aren't guaranteed; no SEO change can promise the first result. Publish useful, original product details as they become available and link to the site from Owlytical's official profiles.
+
 ## Project structure
 
 ```text
 .
 ├── index.html
 ├── public/
-│   └── images/
+│   ├── images/
 │       └── owlytical-mark.png
+│   ├── google9bcadd519a425d45.html
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── src/
 │   ├── main.js
 │   └── style.css
