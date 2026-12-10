@@ -39,33 +39,34 @@ npm run preview
 
 Vite writes the production site to `dist/`. No backend or environment variables are needed.
 
-## Publish on GitHub Pages
+## Deploy on Vercel
 
-This repository is configured to build and deploy with GitHub Actions. The workflow runs on every push to `main`.
+1. Sign in to [Vercel](https://vercel.com) with GitHub and select **Add New → Project**.
+2. Import `Owlytical/Main-web-app-owlytical` and select the `main` production branch.
+3. Set the project build settings:
+   - **Framework Preset:** Vite
+   - **Root Directory:** `.`
+   - **Install Command:** `npm install` (or leave the default)
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+4. Do not use `npm run dev` as the build command. Select **Deploy**.
 
-1. Push the project to the GitHub repository:
+Vercel deploys future pushes to `main` automatically.
 
-   ```bash
-   git add .
-   git commit -m "Build Owlytical coming soon landing page"
-   git push origin main
-   ```
+## Connect `owlytical.in` through Hostinger
 
-2. On GitHub, open the repository and go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-4. Open the **Actions** tab and wait for **Deploy to GitHub Pages** to finish successfully.
-5. Visit `https://owlytical.github.io/Main-web-app-owlytical/`.
+1. In Vercel, open the project **Settings → Domains** and add both `owlytical.in` and `www.owlytical.in`.
+2. Vercel will show the DNS records required for this project. In Hostinger hPanel, open **Domains → owlytical.in → DNS / Nameservers** (or **DNS records**) and enter the exact records Vercel displays.
+3. Replace conflicting website records for `@` and `www` with Vercel's values. Keep mail-related MX and TXT records.
+4. Wait for Vercel to verify the domain and issue HTTPS. Choose `owlytical.in` as the primary domain if desired.
 
-The workflow builds the Vite site into `dist/` and publishes it. The Vite configuration automatically uses the repository's name as the Pages base path, so images and scripts work from the project URL. Future pushes to `main` deploy automatically.
+DNS changes can take time to propagate. If Hostinger's DNS page does not control the domain's active nameservers, edit records at the provider those nameservers point to.
 
 ## Project structure
 
 ```text
 .
 ├── index.html
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
 ├── public/
 │   └── images/
 │       └── owlytical-mark.png
