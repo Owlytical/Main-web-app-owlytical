@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://www.owlytical.in/sitemap.xml
+Sitemap: https://owlytical.in/sitemap.xml
