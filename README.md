@@ -1,6 +1,6 @@
-# OWLytical - CRM, ERP & AI Agents
+# OWLytical - React, Node.js & AI Agents
 
-A responsive, frontend-only marketing site for OWLytical's CRM, customized ERP, and AI agents. It is built with HTML, CSS, vanilla JavaScript, and Vite. The demo request form validates the visitor's details and opens their email app; it does not submit to a backend.
+A responsive marketing site for OWLytical's CRM, customized ERP, and AI agents. The frontend uses React and Vite, with reusable page components and content data; an Express server serves the production build and provides an API health check. The demo request form validates the visitor's details and opens their email app; it does not submit to a backend.
 
 ## Requirements
 
@@ -22,22 +22,30 @@ A responsive, frontend-only marketing site for OWLytical's CRM, customized ERP, 
    npm install
    ```
 
-3. Start the development server:
+3. Start the Vite frontend and Express API server together:
 
    ```bash
    npm run dev
    ```
 
-4. Open the local URL printed by Vite (usually `http://localhost:5173`).
+4. Open the local URL printed by Vite (usually `http://localhost:5173`). The Express health endpoint is available at `http://localhost:3001/api/health`.
 
 ## Build and preview
 
 ```bash
 npm run build
+npm start
+```
+
+`npm start` serves the production build from `dist/` on port `3001` by default. Set the `PORT` environment variable to use another port. To preview through Vite instead, run:
+
+```bash
 npm run preview
 ```
 
-Vite writes the production site to `dist/`. No backend or environment variables are needed.
+Vite writes the production site to `dist/`. The demo request form remains frontend-only and does not submit data to the Express server.
+
+Keep source images, fonts, and videos under `public/assets/`. Vite copies them into the root `dist/` folder during the build; do not put generated build output inside `public/` or commit `dist/`.
 
 ## Deploy on Vercel
 
@@ -49,7 +57,8 @@ Vite writes the production site to `dist/`. No backend or environment variables 
    - **Install Command:** `npm install` (or leave the default)
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
-4. Do not use `npm run dev` as the build command. Select **Deploy**.
+4. This Vercel configuration deploys the React frontend as a static site; the Express server is not started by this configuration. To run Express in production, deploy to a Node.js host with `npm run build` as the build command and `npm start` as the start command.
+5. Do not use `npm run dev` as the build command. Select **Deploy**.
 
 Vercel deploys future pushes to `main` automatically.
 
@@ -78,6 +87,8 @@ Indexing and ranking take time and aren't guaranteed; no SEO change can promise 
 ```text
 .
 ├── index.html
+├── server/
+│   └── index.js          # Express static server and API health route
 ├── public/
 │   ├── assets/
 │   │   ├── fonts/
@@ -85,11 +96,15 @@ Indexing and ranking take time and aren't guaranteed; no SEO change can promise 
 │   │   └── video/
 │   ├── google9bcadd519a425d45.html
 │   ├── robots.txt
-│   ├── site.webmanifest
 │   └── sitemap.xml
 ├── src/
-│   ├── main.js          # legacy starter files; not loaded by the current page
+│   ├── components/       # Reusable page sections and interactions
+│   ├── data/             # Marketing copy and repeated content
+│   ├── App.jsx
+│   ├── main.jsx
 │   └── style.css
+├── site.webmanifest
+├── vite.config.js
 ├── package.json
 └── README.md
 ```
