@@ -88,9 +88,8 @@ Indexing and ranking take time and aren't guaranteed; no SEO change can promise 
 │   ├── site.webmanifest
 │   └── sitemap.xml
 ├── src/
-│   ├── main.js
+│   ├── main.js          # legacy starter files; not loaded by the current page
 │   └── style.css
-├── vite.config.js
 ├── package.json
 └── README.md
 ```
