@@ -1,10 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export default function VideoSection() {
   const videoRef = useRef(null);
   const userPausedRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [playbackError, setPlaybackError] = useState('');
+
+  const playVideo = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.play().catch(() => {
+      setIsPlaying(false);
+      setPlaybackError('The video could not be played. Please try again.');
+    });
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -19,7 +30,7 @@ export default function VideoSection() {
         entries.forEach((entry) => {
           if (userPausedRef.current) return;
           if (entry.isIntersecting) {
-            video.play().catch(() => setIsPlaying(false));
+            playVideo();
           } else {
             video.pause();
           }
@@ -30,7 +41,7 @@ export default function VideoSection() {
 
     observer.observe(video);
     return () => observer.disconnect();
-  }, []);
+  }, [playVideo]);
 
   const togglePlayback = () => {
     const video = videoRef.current;
@@ -38,7 +49,7 @@ export default function VideoSection() {
 
     if (video.paused) {
       userPausedRef.current = false;
-      video.play().catch(() => setIsPlaying(false));
+      playVideo();
     } else {
       userPausedRef.current = true;
       video.pause();
@@ -53,7 +64,7 @@ export default function VideoSection() {
     setIsMuted(video.muted);
     if (!video.muted && video.paused) {
       userPausedRef.current = false;
-      video.play().catch(() => setIsPlaying(false));
+      playVideo();
     }
   };
 
@@ -65,7 +76,7 @@ export default function VideoSection() {
     video.muted = false;
     video.currentTime = 0;
     setIsMuted(false);
-    video.play().catch(() => setIsPlaying(false));
+    playVideo();
   };
 
   const showPlayOverlay = !isPlaying && isMuted;
@@ -89,8 +100,14 @@ export default function VideoSection() {
           preload="none"
           poster="/assets/img/agents-poster.jpg"
           aria-label="One minute video of the OWLytical AI agents at work"
-          onPlay={() => setIsPlaying(true)}
+          onPlay={() => {
+            setIsPlaying(true);
+            setPlaybackError('');
+          }}
           onPause={() => setIsPlaying(false)}
+          onError={() =>
+            setPlaybackError('The video could not be loaded. Please try again.')
+          }
           onVolumeChange={(event) => setIsMuted(event.currentTarget.muted)}
         >
           <source
@@ -116,6 +133,11 @@ export default function VideoSection() {
           </button>
         </div>
       </div>
+      {playbackError && (
+        <p className="video-error" role="status">
+          {playbackError}
+        </p>
+      )}
     </section>
   );
 }

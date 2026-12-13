@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n frontend,api \"vite\" \"node server/index.js\"",
-    "build": "vite build",
+    "build": "node scripts/check-media-assets.js && vite build",
     "preview": "vite preview",
     "start": "node server/index.js"
   },
@@ -16,7 +16,6 @@
   },
   "dependencies": {
     "express": "^5.3.0",
-    "i": "^0.3.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }

@@ -1,1 +1,2 @@
 *.mp4 filter=lfs diff=lfs merge=lfs -text
+public/assets/video/owlytical-ai-agents-720p.mp4 -filter -diff -merge -text

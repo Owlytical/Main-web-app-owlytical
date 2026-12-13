@@ -45,7 +45,7 @@ npm run preview
 
 Vite writes the production site to `dist/`. The demo request form remains frontend-only and does not submit data to the Express server.
 
-Keep source images, fonts, and videos under `public/assets/`. Vite copies them into the root `dist/` folder during the build; do not put generated build output inside `public/` or commit `dist/`.
+Keep source images, fonts, and videos under `public/assets/`. Vite copies them into the root `dist/` folder during the build; do not put generated build output inside `public/` or commit `dist/`. The video used by the page must be stored directly in Git, not Git LFS: static deployments can otherwise serve the LFS pointer text instead of playable video. The build checks for this failure. For larger media, use a video CDN or streaming host.
 
 ## Deploy on Vercel
 
